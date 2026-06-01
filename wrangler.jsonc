@@ -1,0 +1,32 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "quickshare",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-05-20",
+  "observability": {
+    "enabled": true
+  },
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS"
+  },
+  "vars": {
+    "AUTH_ENABLED": "false",
+    "AUTH_PASSWORD": "admin123",
+    "COOKIE_SECRET": "change-me-before-production"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "quickshare-db",
+      "database_id": "0673bb1f-37de-4a7a-9d8e-ff75ab4d5f9e",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "r2_buckets": [
+    {
+      "binding": "CONTENT_BUCKET",
+      "bucket_name": "quickshare-content","preview_bucket_name": "quickshare-content"
+    }
+  ]
+}
